@@ -1,4 +1,4 @@
-package ru.gr0550x.hackathon.application;
+package ru.gr0550x.hackathon.input;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -7,6 +7,8 @@ import java.util.regex.Pattern;
 
 /** Три формата ввода -> ISO -> LocalDate и обратно в привычный вид. */
 public final class DateNormalizer {
+
+    public static final int CENTURY_DELIMITER = 50;
 
     private DateNormalizer() {}
 
@@ -48,9 +50,11 @@ public final class DateNormalizer {
                 Integer.parseInt(m.group("d")));
     }
 
-    /** Порог 30 — соглашение приложения, а не техническая необходимость. */
+    /**
+     * Порог [CENTURY_DELIMITER] — соглашение приложения, а не техническая необходимость.
+     * */
     private static int fullYear(String y) {
         int value = Integer.parseInt(y);
-        return y.length() == 4 ? value : (value <= 30 ? 2000 + value : 1900 + value);
+        return y.length() == 4 ? value : (value <= CENTURY_DELIMITER ? 2000 + value : 1900 + value);
     }
 }

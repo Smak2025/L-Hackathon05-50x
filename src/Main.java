@@ -1,13 +1,9 @@
-package ru.gr0550x.hackathon.app;
-
 import ru.gr0550x.hackathon.application.ParticipantRepository;
 import ru.gr0550x.hackathon.application.RegistrationService;
 import ru.gr0550x.hackathon.input.FormValidator;
 import ru.gr0550x.hackathon.presenter.RegistrationPresenter;
 import ru.gr0550x.hackathon.repository.InMemoryParticipantRepository;
 import ru.gr0550x.hackathon.view.RegistrationFrame;
-
-
 
 void main(String[] args) {
     start(args);
